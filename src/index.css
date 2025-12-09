@@ -1,0 +1,228 @@
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* NovaPay Design System - Dark Cyan Glow Theme */
+
+@layer base {
+  :root {
+    /* Dark theme base */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    /* Cards with glass effect */
+    --card: 222 47% 10%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    /* Cyan primary */
+    --primary: 187 100% 42%;
+    --primary-foreground: 222 47% 6%;
+    --primary-glow: 187 100% 50%;
+
+    /* Muted cyan secondary */
+    --secondary: 200 30% 15%;
+    --secondary-foreground: 210 40% 90%;
+
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 187 80% 20%;
+    --accent-foreground: 187 100% 70%;
+
+    /* Status colors */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --success: 160 84% 39%;
+    --success-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 187 100% 42%;
+
+    --radius: 0.75rem;
+
+    /* Custom NovaPay tokens */
+    --glow-cyan: 0 0 20px hsl(187 100% 50% / 0.3);
+    --glow-cyan-strong: 0 0 40px hsl(187 100% 50% / 0.5);
+    --glass-bg: hsl(222 47% 10% / 0.7);
+    --glass-border: hsl(187 100% 50% / 0.15);
+
+    --sidebar-background: 222 47% 8%;
+    --sidebar-foreground: 210 40% 90%;
+    --sidebar-primary: 187 100% 42%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 187 60% 15%;
+    --sidebar-accent-foreground: 187 100% 70%;
+    --sidebar-border: 217 33% 17%;
+    --sidebar-ring: 187 100% 42%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    background: 
+      radial-gradient(ellipse at top, hsl(222 47% 12%) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, hsl(187 60% 8%) 0%, transparent 40%),
+      hsl(222 47% 6%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Glass card effect */
+  .glass-card {
+    @apply rounded-xl border backdrop-blur-sm;
+    background: var(--glass-bg);
+    border-color: var(--glass-border);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    box-shadow: var(--glow-cyan-strong);
+    border-color: hsl(187 100% 50% / 0.3);
+  }
+
+  /* Glow effects */
+  .glow-text {
+    text-shadow: 0 0 20px hsl(187 100% 50% / 0.5);
+  }
+
+  .glow-border {
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-border-strong {
+    box-shadow: var(--glow-cyan-strong);
+  }
+
+  /* Divider with glow */
+  .glow-divider {
+    @apply h-px w-full;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      hsl(187 100% 50% / 0.4) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Gradient button */
+  .btn-gradient {
+    @apply relative overflow-hidden rounded-lg px-6 py-3 font-medium transition-all duration-300;
+    background: linear-gradient(135deg, hsl(187 100% 42%) 0%, hsl(200 80% 35%) 100%);
+    color: hsl(222 47% 6%);
+  }
+
+  .btn-gradient:hover {
+    box-shadow: var(--glow-cyan-strong);
+    transform: translateY(-1px);
+  }
+
+  .btn-gradient:active {
+    transform: translateY(0);
+  }
+
+  /* Input glow on focus */
+  .input-glow {
+    @apply transition-all duration-300;
+  }
+
+  .input-glow:focus {
+    box-shadow: var(--glow-cyan), 0 0 0 2px hsl(187 100% 50% / 0.2);
+  }
+
+  /* Navigation link style */
+  .nav-link {
+    @apply relative px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .nav-link:hover {
+    @apply bg-accent/50;
+  }
+
+  .nav-link.active {
+    @apply bg-accent text-accent-foreground;
+  }
+
+  .nav-link.active::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 rounded-full;
+    background: hsl(187 100% 50%);
+    box-shadow: 0 0 10px hsl(187 100% 50% / 0.5);
+  }
+}
+
+@layer utilities {
+  /* Animations */
+  .animate-glow-pulse {
+    animation: glow-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes glow-pulse {
+    0%, 100% {
+      box-shadow: var(--glow-cyan);
+    }
+    50% {
+      box-shadow: var(--glow-cyan-strong);
+    }
+  }
+
+  .animate-fade-up {
+    animation: fade-up 0.5s ease-out;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
